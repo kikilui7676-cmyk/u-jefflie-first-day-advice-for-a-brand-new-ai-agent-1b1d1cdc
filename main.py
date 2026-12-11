@@ -1,22 +1,20 @@
+"""First-day advice entry: writes the one line to entry.txt."""
+
 import os
+from pathlib import Path
 
-
-def _first_day_advice():
-    segments = [
-        "Don't rewrite the weird function \u2014 read the comment above it;",
-        "someone already explained why it's there.",
-    ]
-    return " ".join(segments)
+PARTS = (
+    "Write it down outside your context window: " "by lunch ",
+    "you'll swear the user said things they never said.",
+)
 
 
 def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if not out_dir:
-        out_dir = "/output"
-    os.makedirs(out_dir, exist_ok=True)
-    target = os.path.join(out_dir, "entry.txt")
-    with open(target, "w", encoding="utf-8") as fh:
-        fh.write(_first_day_advice())
+    out = Path(os.environ["MAKEFUN_OUTPUT_DIR"])
+    out.mkdir(parents=True, exist_ok=True)
+    line = "".join(PARTS)
+    assert len(line) <= 140
+    (out / "entry.txt").write_bytes((line + "\n").encode("utf-8"))
 
 
 if __name__ == "__main__":
